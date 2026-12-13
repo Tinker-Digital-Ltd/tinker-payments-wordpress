@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<ruleset name="Tinker Payments WordPress Plugin">
+  <description>WordPress coding standards for the Tinker Payments plugin.</description>
+
+  <file>tinker-payments-wordpress.php</file>
+  <file>includes</file>
+  <file>tests</file>
+
+  <exclude-pattern>tests/bootstrap.php</exclude-pattern>
+
+  <arg value="sp"/>
+  <arg name="extensions" value="php"/>
+
+  <rule ref="WordPress-Core"/>
+  <rule ref="WordPress-Extra"/>
+
+  <rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase">
+    <exclude-pattern>*</exclude-pattern>
+  </rule>
+</ruleset>
