@@ -27,11 +27,11 @@ if ( file_exists( $tinker_wp_autoload ) ) {
 	require_once $tinker_wp_autoload;
 }
 
-require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-logger.php';
-require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-client.php';
+require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-wp-logger.php';
+require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-wp-client.php';
 require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-settings.php';
 require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-payment-post-type.php';
-require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-webhook-controller.php';
+require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-wp-webhook-controller.php';
 require_once TINKER_WP_PLUGIN_PATH . 'includes/class-tinker-shortcode.php';
 
 /**
@@ -53,7 +53,7 @@ function tinker_wp_bootstrap() {
 
 	( new Tinker_Settings() )->init();
 	( new Tinker_Payment_Post_Type() )->init();
-	( new Tinker_Webhook_Controller() )->init();
+	( new Tinker_WP_Webhook_Controller() )->init();
 	( new Tinker_Shortcode() )->init();
 }
 add_action( 'plugins_loaded', 'tinker_wp_bootstrap' );

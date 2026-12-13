@@ -7,8 +7,8 @@ use Tinker\Model\Transaction;
 use Tinker\TinkerPayments;
 
 final class TinkerClientTest extends TestCase {
-	private function client( $sdk = null ): Tinker_Client {
-		return new Tinker_Client( 'sandbox', 'pk', 'sk', new Tinker_Logger(), $sdk );
+	private function client( $sdk = null ): Tinker_WP_Client {
+		return new Tinker_WP_Client( 'sandbox', 'pk', 'sk', new Tinker_WP_Logger(), $sdk );
 	}
 
 	private function payload(): array {
@@ -84,7 +84,7 @@ final class TinkerClientTest extends TestCase {
 	}
 
 	public function test_missing_keys_return_wp_error(): void {
-		$client = new Tinker_Client( 'sandbox', '', '', new Tinker_Logger() );
+		$client = new Tinker_WP_Client( 'sandbox', '', '', new Tinker_WP_Logger() );
 
 		$result = $client->initiate_payment( $this->payload() );
 

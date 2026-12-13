@@ -5,7 +5,8 @@
   "license": "GPL-2.0-or-later",
   "require": {
     "php": ">=8.2",
-    "tinker/payments-php-sdk": "^0.5"
+    "tinker/payments-php-sdk": "^0.5",
+    "psr/http-factory": "^1.0"
   },
   "require-dev": {
     "phpunit/phpunit": "^11",

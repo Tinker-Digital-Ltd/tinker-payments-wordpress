@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Handles the webhook REST route.
  */
-class Tinker_Webhook_Controller {
+class Tinker_WP_Webhook_Controller {
 
 	const STATUSES = array( 'pending', 'authorised', 'success', 'cancelled', 'failed', 'blocked', 'refunded', 'partially_refunded', 'expired', 'reversed' );
 
@@ -91,9 +91,15 @@ class Tinker_Webhook_Controller {
 			);
 		}
 
+		$lock = 'tinker_wp_evt_' . md5( $post_id . '|' . $event['id'] );
+		if ( ! $this->acquire_lock( $lock ) ) {
+			return new WP_Error( 'tinker_event_in_progress', 'Event is being processed.', array( 'status' => 409 ) );
+		}
+
 		$processed = get_post_meta( $post_id, '_tinker_processed_events', true );
 		$processed = is_array( $processed ) ? $processed : array();
 		if ( in_array( $event['id'], $processed, true ) ) {
+			$this->release_lock( $lock );
 			return new WP_REST_Response(
 				array(
 					'ok'        => true,
@@ -110,6 +116,7 @@ class Tinker_Webhook_Controller {
 		if ( '' !== $event['payment_id'] ) {
 			update_post_meta( $post_id, '_tinker_payment_id', $event['payment_id'] );
 		}
+		$this->release_lock( $lock );
 
 		if ( $previous !== $status ) {
 			/**
@@ -123,6 +130,40 @@ class Tinker_Webhook_Controller {
 		}
 
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	/**
+	 * Take an atomic lock using the unique option_name index.
+	 *
+	 * @param string $name Lock name.
+	 * @return bool
+	 */
+	protected function acquire_lock( $name ) {
+		global $wpdb;
+
+		$sql = $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %d, 'no')", $name, time() ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if ( $wpdb->query( $sql ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			return true;
+		}
+
+		$taken = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ( $taken > 0 && time() - $taken > 60 ) {
+			$this->release_lock( $name );
+			return (bool) $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
+		return false;
+	}
+
+	/**
+	 * Release a lock.
+	 *
+	 * @param string $name Lock name.
+	 */
+	protected function release_lock( $name ) {
+		global $wpdb;
+
+		$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	}
 
 	/**

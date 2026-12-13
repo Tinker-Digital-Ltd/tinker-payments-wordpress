@@ -37,11 +37,11 @@ final class TinkerWebhookTest extends TestCase {
 		return (string) wp_json_encode( $event );
 	}
 
-	private function client(): Tinker_Client {
+	private function client(): Tinker_WP_Client {
 		$sdk = $this->createMock( TinkerPayments::class );
 		$sdk->method( 'webhooks' )->willReturn( new WebhookHandler() );
 
-		return new Tinker_Client( 'sandbox', 'pk', 'sk', new Tinker_Logger(), $sdk );
+		return new Tinker_WP_Client( 'sandbox', 'pk', 'sk', new Tinker_WP_Logger(), $sdk );
 	}
 
 	public function test_parse_extracts_payment_fields(): void {
@@ -78,7 +78,7 @@ final class TinkerWebhookTest extends TestCase {
 
 	#[DataProvider( 'status_provider' )]
 	public function test_status_mapping( string $input, string $expected ): void {
-		$this->assertSame( $expected, Tinker_Webhook_Controller::map_status( $input ) );
+		$this->assertSame( $expected, Tinker_WP_Webhook_Controller::map_status( $input ) );
 	}
 
 	public static function status_provider(): array {

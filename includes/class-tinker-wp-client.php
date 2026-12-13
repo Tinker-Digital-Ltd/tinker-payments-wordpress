@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Thin client abstraction for Tinker SDK calls.
  */
-class Tinker_Client {
+class Tinker_WP_Client {
 
 	const GATEWAYS = array( 'mpesa', 'paystack', 'stripe' );
 
@@ -40,7 +40,7 @@ class Tinker_Client {
 	/**
 	 * Logger.
 	 *
-	 * @var Tinker_Logger
+	 * @var Tinker_WP_Logger
 	 */
 	protected $logger;
 
@@ -57,10 +57,10 @@ class Tinker_Client {
 	 * @param string                      $environment Environment.
 	 * @param string                      $public_key  Public key.
 	 * @param string                      $secret_key  Secret key.
-	 * @param Tinker_Logger               $logger      Logger.
+	 * @param Tinker_WP_Logger               $logger      Logger.
 	 * @param \Tinker\TinkerPayments|null $sdk         Optional SDK instance.
 	 */
-	public function __construct( $environment, $public_key, $secret_key, Tinker_Logger $logger, $sdk = null ) {
+	public function __construct( $environment, $public_key, $secret_key, Tinker_WP_Logger $logger, $sdk = null ) {
 		$this->environment = ( 'live' === $environment ) ? 'live' : 'sandbox';
 		$this->public_key  = (string) $public_key;
 		$this->secret_key  = (string) $secret_key;
@@ -192,7 +192,7 @@ class Tinker_Client {
 			return new WP_Error( 'tinker_missing_keys', 'Missing Tinker API keys.' );
 		}
 
-		$base_url = ( 'live' === $this->environment ) ? 'https://api.tinkerpayments.com/v1' : 'https://sandbox-api.tinkerpayments.com/v1';
+		$base_url = apply_filters( 'tinker_api_base_url', ( 'live' === $this->environment ) ? 'https://api.tinkerpayments.com/v1' : 'https://sandbox-api.tinkerpayments.com/v1', $this->environment );
 		return new \Tinker\TinkerPayments( $this->public_key, $this->secret_key, null, null, $base_url );
 	}
 }

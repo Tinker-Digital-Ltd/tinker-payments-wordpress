@@ -50,14 +50,14 @@ class Tinker_Settings {
 	/**
 	 * Build a client from saved settings.
 	 *
-	 * @return Tinker_Client
+	 * @return Tinker_WP_Client
 	 */
 	public static function client() {
-		return new Tinker_Client(
+		return new Tinker_WP_Client(
 			self::get( 'environment' ),
 			self::get( 'public_key' ),
 			self::get( 'secret_key' ),
-			new Tinker_Logger()
+			new Tinker_WP_Logger()
 		);
 	}
 
@@ -100,7 +100,7 @@ class Tinker_Settings {
 		$out   = array();
 
 		$out['environment'] = ( isset( $input['environment'] ) && 'live' === $input['environment'] ) ? 'live' : 'sandbox';
-		$out['gateway']     = ( isset( $input['gateway'] ) && in_array( $input['gateway'], Tinker_Client::GATEWAYS, true ) ) ? $input['gateway'] : 'paystack';
+		$out['gateway']     = ( isset( $input['gateway'] ) && in_array( $input['gateway'], Tinker_WP_Client::GATEWAYS, true ) ) ? $input['gateway'] : 'paystack';
 		$out['currency']    = isset( $input['currency'] ) ? strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) $input['currency'] ), 0, 3 ) ) : 'KES';
 		$out['return_page'] = isset( $input['return_page'] ) ? (string) absint( $input['return_page'] ) : '';
 
@@ -151,7 +151,7 @@ class Tinker_Settings {
 						<th scope="row"><label for="tinker-gateway"><?php esc_html_e( 'Preferred gateway', 'tinker-payments-wordpress' ); ?></label></th>
 						<td>
 							<select id="tinker-gateway" name="<?php echo esc_attr( $name ); ?>[gateway]">
-								<?php foreach ( Tinker_Client::GATEWAYS as $gateway ) : ?>
+								<?php foreach ( Tinker_WP_Client::GATEWAYS as $gateway ) : ?>
 									<option value="<?php echo esc_attr( $gateway ); ?>" <?php selected( self::get( 'gateway' ), $gateway ); ?>><?php echo esc_html( $gateway ); ?></option>
 								<?php endforeach; ?>
 							</select>

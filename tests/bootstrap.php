@@ -32,9 +32,13 @@ function is_wp_error( $thing ) {
 	return $thing instanceof WP_Error;
 }
 
-require_once dirname( __DIR__ ) . '/includes/class-tinker-logger.php';
-require_once dirname( __DIR__ ) . '/includes/class-tinker-client.php';
-require_once dirname( __DIR__ ) . '/includes/class-tinker-webhook-controller.php';
+function apply_filters( $hook, $value ) {
+	return $value;
+}
+
+require_once dirname( __DIR__ ) . '/includes/class-tinker-wp-logger.php';
+require_once dirname( __DIR__ ) . '/includes/class-tinker-wp-client.php';
+require_once dirname( __DIR__ ) . '/includes/class-tinker-wp-webhook-controller.php';
 
 function wp_json_encode( $value, $flags = 0 ) {
 	return json_encode( $value, $flags );
