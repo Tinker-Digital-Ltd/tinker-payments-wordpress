@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3dd23ef6c4e0f6825357fa5b432a9b7d",
+    "content-hash": "afbbb80c1fbd4d96746677cbd7a37a84",
     "packages": [
         {
             "name": "psr/http-client",
@@ -168,21 +168,22 @@
         },
         {
             "name": "tinker/payments-php-sdk",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Tinker-Digital-Ltd/tinker-payments-php-sdk.git",
-                "reference": "4c7a323219488a21964e28b4cbd1b5e3ecf3c20b"
+                "reference": "2b9b25b1862958a2d860186d90e7819a78904b0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Tinker-Digital-Ltd/tinker-payments-php-sdk/zipball/4c7a323219488a21964e28b4cbd1b5e3ecf3c20b",
-                "reference": "4c7a323219488a21964e28b4cbd1b5e3ecf3c20b",
+                "url": "https://api.github.com/repos/Tinker-Digital-Ltd/tinker-payments-php-sdk/zipball/2b9b25b1862958a2d860186d90e7819a78904b0d",
+                "reference": "2b9b25b1862958a2d860186d90e7819a78904b0d",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.1",
                 "psr/http-client": "^1.0",
+                "psr/http-factory": "^1.0",
                 "psr/http-message": "^1.0 || ^2.0"
             },
             "require-dev": {
@@ -231,7 +232,7 @@
                 "issues": "https://github.com/tinker/payments-php-sdk/issues",
                 "source": "https://github.com/tinker/payments-php-sdk"
             },
-            "time": "2026-11-08T06:33:29+00:00"
+            "time": "2026-12-13T11:54:35+00:00"
         }
     ],
     "packages-dev": [
